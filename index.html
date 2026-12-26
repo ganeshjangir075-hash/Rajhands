@@ -1471,7 +1471,7 @@ function saaveForm(){
 function sampleBanner(){
   const any=COLS.some(c=>Object.values(S.data[c]).some(v=>v&&v.sample));
   const empty=!Object.keys(D()).length&&!Object.keys(B()).length&&!Object.keys(C()).length;
-  if(empty&&V.view==="dash")return '<div class="banner">'+ic("spark",18)+'<span>Your ledger is empty. Load <b>sample data</b> to see how the app works; you can remove it with one click later.</span><button type="button" class="btn sm" data-act="load-sample">Load sample data</button></div>';
+  /* no 'Load sample data' offer any more: the shop uses real data only */
   if(!any)return "";
   return '<div class="banner">'+ic("spark",18)+'<span>This ledger contains <b>sample data</b> so you can see how the app works. Remove it before you start adding your own records.</span><button type="button" class="btn sm" data-act="clear-sample">Remove sample data</button></div>';
 }
