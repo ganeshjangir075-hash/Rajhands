@@ -13,7 +13,7 @@
 :root{
   --bg:#F9F8F5; --surface:#FFFFFF; --surface-2:#F6EEDC; --line:#E6D9BD; --line-2:#D9C597;
   --fg:#3A2A14; --muted:#776650; --faint:#A8977C;
-  --accent:#9C7026; --accent-ink:#FFFFFF; --accent-soft:#F4E7C8;
+  --accent:#B8862B; --accent-ink:#FFFFFF; --accent-soft:#F7EACB;
   --gold:#8A6322; --gold-soft:#F4E2B2; --marigold:#D2AE5C;
   --ok:#1D7748; --ok-soft:#DCF1E5; --warn:#9E5800; --warn-soft:#FCEAD0;
   --bad:#B1251C; --bad-soft:#FADFDC; --info:#2C5A99; --info-soft:#DFE9F7;
@@ -450,7 +450,7 @@ a.btn{text-decoration:none}
 .cl-addw{display:flex;justify-content:flex-end;margin-top:14px}
 .cl-note{display:flex;gap:10px;align-items:flex-start;margin:22px 0 0;padding:12px 14px;background:var(--surface);border:1px dashed var(--line-2);border-radius:4px;font-size:13px;line-height:1.5;color:var(--muted,#776650)}
 .cl-note svg{flex:0 0 auto;margin-top:2px;opacity:.7}
-.cl-addsel{appearance:none;-webkit-appearance:none;background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink);font-weight:800;padding:10px 16px;border-radius:4px;cursor:pointer;max-width:100%;box-shadow:0 4px 12px rgba(156,112,38,.25)}
+.cl-addsel{appearance:none;-webkit-appearance:none;background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink);font-weight:800;padding:10px 16px;border-radius:4px;cursor:pointer;max-width:100%;box-shadow:0 4px 12px rgba(184,134,43,.25)}
 .cl-addsel:hover{filter:brightness(1.08)}
 .cl-addsel option{background:var(--surface);color:var(--fg);font-weight:400}
 @media (max-width:600px){.cl-addsel{width:100%}}
@@ -530,7 +530,7 @@ select option.opt-busy,select option:disabled.opt-busy{color:#d98c8c;background:
 @media (max-width:560px){.hero-fin{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .bal-box{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bal-c{border:1px solid var(--line);border-radius:4px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;background:var(--surface);opacity:.7}
-.bal-c.on{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px rgba(156,112,38,.08)}
+.bal-c.on{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px rgba(184,134,43,.08)}
 .bal-c b{font-size:17px}
 .seg.wrap{flex-wrap:wrap}
 .po-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -686,13 +686,13 @@ body.nomoney .mny{display:none!important}
 #gate .gate-c .f label{color:#74501A}
 #gate .gate-c input{border-color:#E6D9BD;background:#FFFDF8}
 #gate .gate-c input:focus{border-color:#D2AE5C;outline:2px solid rgba(210,174,92,.35);outline-offset:0}
-#gate .gate-c .btn.pri{background:linear-gradient(180deg,#A97B2C,#7E571C);border-color:#74501A;color:#fff}
+#gate .gate-c .btn.pri{background:#B8862B;border-color:#B8862B;color:#fff}
 #gate .gate-c .btn.pri:hover{filter:brightness(1.06)}
 #gate .gate-c .btn.g-google{background:#fff;border:1px solid #E6D9BD;color:#3A2A14;gap:10px}
 #gate .gate-c .linkbtn{color:#9C7026}
 #gate .gate-or{color:#776650}#gate .gate-or:before,#gate .gate-or:after{background:#E6D9BD}
 .pw-wrap{position:relative}.pw-wrap input{padding-right:64px!important}
-.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#9C7026;font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px 8px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#B8862B;font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px 8px}
 .gate-foot{font-size:12px;color:#776650;margin-top:2px}
 
 /* Surangi brand in the app */
@@ -702,7 +702,7 @@ body.nomoney .mny{display:none!important}
 #side{background:linear-gradient(180deg,#FBF6EA 0%,var(--surface) 240px)}
 .nav-btn.on{background:var(--accent-soft);color:var(--gold)}
 .nav-btn.on svg{color:var(--accent)}
-.btn.pri,.fab{background:linear-gradient(180deg,#A97B2C,#7E571C);border-color:#74501A}
+.btn.pri,.fab{background:#B8862B;border-color:#B8862B}
 .btn.pri:hover{filter:brightness(1.06)}
 .kpi.money .value,.money{color:var(--gold)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #side{background:var(--surface)}:root:not([data-theme="light"]) .btn.pri,:root:not([data-theme="light"]) .fab{background:linear-gradient(180deg,#E9C46A,#C9A24E);border-color:#C9A24E;color:#22180A}}
@@ -812,7 +812,7 @@ body{font-size:14px}
 .seg button.on,.modepick .seg button.on{background:var(--accent);color:var(--accent-ink);box-shadow:none}
 /* tables */
 th{background:var(--bg);color:var(--muted);font-size:11px;letter-spacing:.6px;padding:9px 12px}
-tbody tr:hover td{background:rgba(156,112,38,.05)}
+tbody tr:hover td{background:rgba(184,134,43,.05)}
 @media (max-width:820px){
   .tophd{height:52px;gap:10px;padding:0 12px}
   .th-brand{width:auto;flex:1}
@@ -915,6 +915,31 @@ td .pill{background:none!important;border:0!important;box-shadow:none!important;
 /* status labels everywhere: plain bold coloured text (only real buttons keep the chip look) */
 .pill:not(button):not(a){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;font-size:12px;font-weight:800;letter-spacing:.05em}
 .dphoto .pill:not(button):not(a){background:rgba(255,255,255,.92)!important;padding:3px 8px!important;border-radius:3px!important}
+
+.clr-wrap{position:relative}
+.clr-wrap input{padding-left:38px!important;width:100%}
+.clr-dot{position:absolute;left:11px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);pointer-events:none}
+.clr-dot.empty{background:repeating-linear-gradient(45deg,var(--surface-2) 0 4px,var(--line) 4px 8px)!important}
+.clr-pop{display:none;position:absolute;z-index:30;top:calc(100% + 4px);left:0;background:var(--surface);border:1px solid var(--line-2);border-radius:6px;box-shadow:0 8px 24px rgba(58,42,20,.18);padding:10px}
+.clr-wrap.open .clr-pop{display:block}
+.clr-grid{display:grid;grid-template-columns:repeat(10,26px);gap:3px}
+.clr{width:26px;height:26px;border:0;border-radius:3px;background:var(--c);cursor:pointer;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.clr:hover{transform:scale(1.15);position:relative;z-index:1;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--fg)}
+.clr.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+.clr-name{margin-top:8px;font-size:12.5px;font-weight:800;color:var(--fg)}
+@media (max-width:820px){.clr-pop{left:auto;right:0}.clr-grid{grid-template-columns:repeat(8,28px)}.clr{width:28px;height:28px}}
+
+.clr-wrap input#f_color{cursor:pointer;caret-color:transparent}
+.clr-wrap input#f_color:read-only{background:var(--surface)}
+.clr-other{margin-top:8px;width:100%;font:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--line-2);border-radius:4px;background:var(--surface);color:var(--fg)}
+
+.clr-wrap input#f_color{padding-right:84px!important}
+.clr-chg{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--accent);pointer-events:none;background:var(--accent-soft);padding:3px 8px;border-radius:3px}
+.clr-chg svg{width:13px;height:13px}
+
+/* flat mustard gold: no gradient, no shadow on main buttons */
+.btn.pri,.fab,#gate .gate-c .btn.pri{background:#B8862B!important;border-color:#B8862B!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important;color:#fff}
+.btn.pri:hover,.fab:hover{filter:none;background:#A97A24!important;border-color:#A97A24!important}
 </style>
 </head>
 <body>
@@ -3844,8 +3869,9 @@ function dressForm(id,pre){
    '<div class="fgrid c3"><div class="f"><label for="f_code">Code</label><input id="f_code" value="'+esc(d.code)+'"></div>'+
    '<div class="f" style="grid-column:span 2"><label for="f_name">Name / description</label><input id="f_name" value="'+esc(d.name||"")+'" placeholder="e.g. Maroon velvet lehenga"></div>'+
    '<div class="f"><label for="f_cat">Category</label><select id="f_cat">'+CATS.map(c=>'<option'+(d.category===c?" selected":"")+'>'+c+'</option>').join("")+'</select></div>'+
-   '<div class="f"><label for="f_color">Colour</label><input id="f_color" value="'+esc(d.color||"")+'"></div>'+
-   '<div class="f"><label for="f_size">Size</label><input id="f_size" value="'+esc(d.size||"")+'" placeholder="32–38, free…"></div></div>'+
+   '<div class="f"><label for="f_color">Colour</label><div class="clr-wrap" id="f_clrw"><i class="clr-dot" id="f_clrdot"></i><span class="clr-chg" id="f_clrchg" aria-hidden="true">'+ic("edit",13)+'Change</span><input id="f_color" value="'+esc(d.color||"")+'" placeholder="Tap to pick a colour" autocomplete="off" readonly><div class="clr-pop" id="f_clrs" role="listbox" aria-label="Colour chart"><div class="clr-grid">'+CLRS.map(c=>'<button type="button" class="clr" data-clr="'+c[0]+'" title="'+c[0]+'" aria-label="'+c[0]+'" style="--c:'+c[1]+'"></button>').join("")+'</div><div class="clr-name" id="f_clrname">Pick a colour</div><input class="clr-other" id="f_clroth" placeholder="Other colour? Type and press Enter" autocomplete="off"></div></div></div>'+
+   '<div class="f"><label for="f_size">Size</label><input id="f_size" list="f_sizes" value="'+esc(d.size||"Free")+'" placeholder="Free" autocomplete="off"><datalist id="f_sizes">'+["Free","Free (adjustable)","28","30","32","34","36","38","40","42","S","M","L","XL","XXL"].map(x=>'<option value="'+x+'">').join("")+'</datalist></div></div>'+
+   '<div class="small muted" id="f_clrhint" style="margin:-6px 0 10px">'+(photo&&!d.color?"":"Add the main photo and the colour is picked from it by itself. Tap the colour box to choose another.")+'</div>'+
    '<div class="fsec">Items given with this dress</div><p class="small muted" style="margin:-4px 0 6px">Every piece the customer takes with this dress. Each piece gets its own code (dress code + number) for its barcode tag. Add a photo of each piece if you like. At handover and return every piece is scanned.</p><div id="f_parts"></div>'+
    '<div class="parts-add"><div class="chips" id="f_psug"></div><div class="parts-new"><input id="f_pnew" placeholder="Other item, e.g. Maang tikka" aria-label="Add an item"><button type="button" class="btn sm" id="f_padd">'+ic("plus")+'Add</button></div></div>'+
    '<div class="fsec">Purchase and rent</div>'+
@@ -3878,7 +3904,20 @@ function dressForm(id,pre){
    sel.addEventListener("change",()=>{if(sel.value==="__add"){sel.value=prev;sellerForm(null,nid=>{sel.innerHTML=sellerOptions(nid,"");prev=nid;sh()},d.from&&!d.sellerId?{name:d.from}:null);return}prev=sel.value;sh()});
    sh();
    const pb=el.querySelector("#f_paybox");if(pb)pb.addEventListener("click",e=>{const b=e.target.closest("[data-fpay]");if(!b)return;pb.querySelectorAll("[data-fpay]").forEach(x=>x.classList.toggle("on",x===b));el.querySelector("#f_paid").value=b.dataset.fpay;el.querySelector("#f_pmode_w").hidden=b.dataset.fpay!=="now";if(e.isTrusted)pb.dataset.touched="1"});sh();}
-  el.querySelector("#f_photo").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{photo=await shrink(f);el.querySelector("#pv").innerHTML='<img src="'+photo+'" alt="">'}catch(x){toast("Could not open the photo. Try another one.","bad")}});
+  let autoClr="";const clrIn=el.querySelector("#f_color");
+  const clrW=el.querySelector("#f_clrw"),clrNm=el.querySelector("#f_clrname");
+  const paintClr=()=>{const v=String(clrIn.value||"").trim().toLowerCase();let hit=null;el.querySelectorAll("#f_clrs .clr").forEach(b=>{const on=b.dataset.clr.toLowerCase()===v;b.classList.toggle("on",on);if(on)hit=b});
+    el.querySelector("#f_clrdot").style.background=hit?hit.style.getPropertyValue("--c"):"transparent";el.querySelector("#f_clrdot").classList.toggle("empty",!hit);el.querySelector("#f_clrchg").lastChild.textContent=String(clrIn.value||"").trim()?"Change":"Pick";clrNm.textContent=hit?hit.dataset.clr:"Pick a colour"};
+  clrIn.addEventListener("click",()=>clrW.classList.toggle("open"));clrIn.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "||e.key==="ArrowDown"){e.preventDefault();clrW.classList.add("open")}});
+  const oth=el.querySelector("#f_clroth");oth.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const v=oth.value.trim();if(!v)return;clrIn.value=v;autoClr="";oth.value="";clrIn.dispatchEvent(new Event("input",{bubbles:true}));el.querySelector("#f_clrhint").textContent="Colour: "+v+".";clrW.classList.remove("open")}});
+  el.addEventListener("mousedown",e=>{if(!clrW.contains(e.target))clrW.classList.remove("open")});
+  clrIn.addEventListener("keydown",e=>{if(e.key==="Escape"&&clrW.classList.contains("open")){e.stopPropagation();clrW.classList.remove("open")}});
+  el.querySelector("#f_clrs").addEventListener("mouseover",e=>{const b=e.target.closest("[data-clr]");if(b)clrNm.textContent=b.dataset.clr});
+  el.querySelector("#f_clrs").addEventListener("mouseleave",paintClr);
+  el.querySelector("#f_clrs").addEventListener("click",e=>{const b=e.target.closest("[data-clr]");if(!b)return;clrIn.value=b.dataset.clr;autoClr="";clrIn.dispatchEvent(new Event("input",{bubbles:true}));el.querySelector("#f_clrhint").textContent="Colour: "+b.dataset.clr+".";paintClr();clrW.classList.remove("open")});
+  clrIn.addEventListener("input",paintClr);paintClr();
+  el.querySelector("#f_photo").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{photo=await shrink(f);el.querySelector("#pv").innerHTML='<img src="'+photo+'" alt="">';
+      const cur=String(clrIn.value||"").trim();if(!cur||cur===autoClr){const c=await photoColour(photo);if(c){clrIn.value=c;autoClr=c;clrIn.dispatchEvent(new Event("input",{bubbles:true}));el.querySelector("#f_clrhint").innerHTML="Colour picked from the photo: <b>"+esc(c)+"</b>. Not right? Tap the colour box to change it."}}}catch(x){toast("Could not open the photo. Try another one.","bad")}});
   let parts=partsOf(d)?partsN(d):partsDefault(d.category||CATS[0]),partsT=!!partsOf(d);
   let pSeq=Math.max(N(d.partSeq),0,...parts.map(x=>N(x.no)));const numP=()=>parts.forEach(x=>{if(!N(x.no))x.no=++pSeq});
   const curCode=()=>val(el,"f_code")||d.code||"";
@@ -4125,6 +4164,24 @@ function packLabel(id,ret){
   const doc='<!doctype html><html><head><meta charset="utf-8"><title>Packet '+esc(b.no)+'</title><style>'+(w===100?'@page{size:4in 6.0in;margin:6mm}':pageCss(w))+'*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#000}body{'+bodyBox(w)+'}'+(w===100?'.lb{max-height:140.4mm;overflow:hidden;break-inside:avoid}':'')+css(k)+'</style></head><body>'+body(cp)+'</body></html>';
   if(ret)return doc;printSlip(doc);
 }
+
+/* ---------- dress colours: pick from swatches, or auto-pick from the main photo ---------- */
+const CLRS=[["Red","#C62828"],["Maroon","#6D1A24"],["Wine","#7B2342"],["Magenta","#B0257A"],["Pink","#E3709A"],["Baby pink","#F4B6C8"],["Peach","#F6B48F"],["Onion pink","#C9978A"],["Beige","#D9C4A3"],["Orange","#E8772E"],["Rust","#A9472A"],["Yellow","#F2CC3D"],["Mustard","#C9A227"],["Golden","#C8A35A"],["Green","#2E8B4A"],["Bottle green","#1F4D36"],["Mint","#A8DCC4"],["Teal","#1F8A8A"],["Sky blue","#7EB6E0"],["Blue","#2F5DB8"],["Navy","#1E2A5A"],["Purple","#6A3FA0"],["Lavender","#B9A6DB"],["Brown","#6B4A2E"],["Cream","#EFE4C8"],["White","#F7F7F4"],["Silver","#B8B8BC"],["Grey","#7A7A80"],["Black","#1A1A1A"],["Multicolour","conic-gradient(#C62828,#F2CC3D,#2E8B4A,#2F5DB8,#B0257A,#C62828)"]];
+const CLR_NEUTRAL=new Set(["Cream","White","Silver","Grey","Black"]);
+function rgbLab(r,g,b){const f=v=>{v/=255;return v>.04045?Math.pow((v+.055)/1.055,2.4):v/12.92};const R=f(r),G=f(g),B=f(b);
+  let x=(R*.4124+G*.3576+B*.1805)/.95047,y=R*.2126+G*.7152+B*.0722,z=(R*.0193+G*.1192+B*.9505)/1.08883;const h=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;x=h(x);y=h(y);z=h(z);return [116*y-16,500*(x-y),200*(y-z)]}
+const CLR_LAB=CLRS.filter(c=>c[1][0]==="#").map(c=>{const n=parseInt(c[1].slice(1),16);return [c[0],rgbLab(n>>16,(n>>8)&255,n&255)]});
+function photoColour(src){return new Promise(res=>{const im=new Image();im.onload=()=>{try{
+  const S=72,cv=document.createElement("canvas");cv.width=S;cv.height=S;const x=cv.getContext("2d");x.drawImage(im,0,0,S,S);const px=x.getImageData(0,0,S,S).data;
+  const score={};let tot=0;
+  for(let yy=Math.floor(S*.12);yy<S*.9;yy++)for(let xx=Math.floor(S*.2);xx<S*.8;xx++){const i=(yy*S+xx)*4,r=px[i],g=px[i+1],b=px[i+2];
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx?(mx-mn)/mx:0;
+    /* the middle of the photo counts more (the dress is usually there, the background at the edges) */
+    const cx=(xx/S-.5)*2,cy=(yy/S-.5)*2,w=(1.4-Math.min(1,Math.hypot(cx,cy)))*(.25+sat);
+    const L=rgbLab(r,g,b);let best=null,bd=1e9;for(const c of CLR_LAB){const d=(L[0]-c[1][0])**2*.6+(L[1]-c[1][1])**2+(L[2]-c[1][2])**2;if(d<bd){bd=d;best=c[0]}}
+    score[best]=(score[best]||0)+w;tot+=w}
+  const arr=Object.entries(score).sort((a,b)=>b[1]-a[1]);const col=arr.filter(a=>!CLR_NEUTRAL.has(a[0]));
+  res(col.length&&col[0][1]>=tot*.22?col[0][0]:(arr[0]?arr[0][0]:""))}catch(e){res("")}};im.onerror=()=>res("");im.src=src})}
 
 function shrink(file,mx){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const M=mx||520,s=Math.min(1,M/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72))};img.onerror=rej;img.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 
