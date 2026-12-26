@@ -940,6 +940,13 @@ td .pill{background:none!important;border:0!important;box-shadow:none!important;
 /* flat mustard gold: no gradient, no shadow on main buttons */
 .btn.pri,.fab,#gate .gate-c .btn.pri{background:#B8862B!important;border-color:#B8862B!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important;color:#fff}
 .btn.pri:hover,.fab:hover{filter:none;background:#A97A24!important;border-color:#A97A24!important}
+
+.side{overflow-x:hidden!important}
+.nav-gh{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+.nav-gh{position:relative}
+.nav-gh::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+.nav-g.closed .nav-gh::after{transform:translateY(-50%) rotate(-45deg)}
 </style>
 </head>
 <body>
@@ -1231,9 +1238,10 @@ async function put(col,id,obj){
     await Promise.race([pr,new Promise(r=>setTimeout(r,1200))]);
   }else{S.data[col][id]=obj;saveLocal();rerender()}
 }
+let PIN_PASS=0; /* set for a moment after one PIN entry, so a bulk delete asks the PIN only once */
 async function del(col,id){
   if(!isOwner()&&col!=="deleted"){toast("Only the owner can delete. Ask the owner to do it from their phone.","bad");throw new Error("not owner")}
-  if(col!=="deleted"&&!await pinOK("Deleting needs the 4-digit PIN."))throw new Error("PIN not entered");
+  if(col!=="deleted"&&Date.now()>PIN_PASS&&!await pinOK("Deleting needs the 4-digit PIN."))throw new Error("PIN not entered");
   if(col==="bookings"){const old=S.data.bookings[id];if(old&&!old.sample){const x=clone(old);delete x.id;x.deletedAt=Date.now();x.log=(x.log||[]).concat([{at:Date.now(),ch:[{k:"delete",t:"Booking deleted"+(x.status?" (it was "+((BST[x.status]||[x.status])[0])+")":"")}],reason:LOGCTX.reason||""}]);LOGCTX.reason="";try{await put("deleted",id,x)}catch(e){}}}
   if(S.mode==="cloud"){const pr=S.db.collection(col).doc(id).delete();syncTrack(pr);pr.catch(e=>toast("Could not delete ("+((e&&e.code)||"error")+").","bad"));await Promise.race([pr,new Promise(r=>setTimeout(r,1200))])}
   else{delete S.data[col][id];saveLocal();rerender()}
@@ -1378,6 +1386,7 @@ const TABS=["dash","bookings","dresses","customers","accounts"];
 const NAVG=[["Dashboard",["dash","operations","planner","jobs"]],["Bookings",["bookings","holds","returns","fitting","cleaning","repair"]],["Inventory",["dresses","sellers","orders"]],["Customers",["customers","partners"]],["Accounts",["accounts","expenses","daybook"]],["Administration",["team","activity","settings"]]];
 const navGroupOf=k=>{if(OPSV.includes(k)&&isOwner())k="operations";if(k==="calendar")k="dash";const g=NAVG.find(x=>x[1].includes(k));return g?g[0]:""};
 const navLabel=k=>{if(k==="calendar")return "Calendar";const n=NAV.find(x=>x[0]===k);return n?(k==="jobs"&&!isOwner()?"My jobs":n[1]):""};
+let NAVLAST="";
 const NAVC=(()=>{try{return JSON.parse(localStorage.getItem("drl-navc")||"{}")||{}}catch(e){return {}}})();
 const FOLDER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>';
 function fyTxt(){const d=new Date(),y=d.getFullYear(),s0=d.getMonth()>=3?y:y-1;return s0+"-"+String(s0+1).slice(2)}
@@ -1404,7 +1413,8 @@ function render(){
   const navBtn=([k,l,i])=>'<button type="button" class="nav-btn'+(V.view===k||(k==="dash"&&V.view==="calendar")||(k==="operations"&&OPSV.includes(V.view))?" on":"")+'" data-go="'+k+'">'+ic(i)+'<span>'+(k==="jobs"&&!isOwner()?"My jobs":l)+'</span>'+(k==="operations"&&isOwner()&&jobBadge()?'<span class="badge">'+jobBadge()+'</span>':"")+(k==="holds"&&loaded()&&holdN()?'<span class="badge" title="On hold now">'+holdN()+'</span>':k==="dash"&&urgent?'<span class="badge">'+urgent+'</span>':k==="jobs"&&jobBadge()?'<span class="badge">'+jobBadge()+'</span>':k==="fitting"&&loaded()&&fitRows().filter(r=>r.act).length?'<span class="badge" title="Fittings that need action">'+fitRows().filter(r=>r.act).length+'</span>':(k==="repair"||k==="cleaning")&&loaded()&&collectList(k==="repair"?"repair":"clean").length?'<span class="badge" title="Dresses to bring back">'+collectList(k==="repair"?"repair":"clean").length+'</span>':"")+'</button>';
   const navOK=NAV.filter(n=>canNav(n[0])&&!(isOwner()&&OPSV.includes(n[0]))&&!(n[0]==="operations"&&!isOwner()));
   const curG=navGroupOf(V.view);
-  const grpHTML=NAVG.map(([g,keys])=>{const items=keys.map(k=>navOK.find(n=>n[0]===k)).filter(Boolean);if(!items.length)return "";const closed=NAVC[g]&&g!==curG;
+  if(curG&&V.view!==NAVLAST){NAVLAST=V.view;if(NAVC[curG]){NAVC[curG]=false;try{localStorage.setItem("drl-navc",JSON.stringify(NAVC))}catch(x){}}}
+  const grpHTML=NAVG.map(([g,keys])=>{const items=keys.map(k=>navOK.find(n=>n[0]===k)).filter(Boolean);if(!items.length)return "";const closed=!!NAVC[g];
     return '<div class="nav-g'+(closed?" closed":"")+'"><button type="button" class="nav-gh" data-navg="'+g+'" aria-expanded="'+(!closed)+'">'+FOLDER+'<span>'+g+'</span></button><div class="nav-items">'+items.map(navBtn).join("")+'</div></div>'}).join("")+
     (()=>{const rest=navOK.filter(n=>!NAVG.some(x=>x[1].includes(n[0])));return rest.length?'<div class="nav-g"><div class="nav-items">'+rest.map(navBtn).join("")+'</div></div>':""})();
   $("#side").innerHTML='<div class="nav-menu">Menu</div><div class="side-nav">'+grpHTML+'</div>';
@@ -6053,8 +6063,14 @@ document.addEventListener("click",async e=>{
   if(act==="sign-out"){if(await askConfirm("Sign out from this device? The ledger data saved on this phone is removed too; it stays safe in the cloud. You will need to sign in again.","Sign out"))signOutNow();return}
   if(act==="load-sample"){try{await loadSample();recRan=false;setTimeout(runRecurring,300);toast("Sample data loaded; have a look around")}catch(x){}return}
   if(act==="clear-sample"){
-    if(!await askConfirm("All sample data will be removed. Data you added yourself stays.","Yes, delete",true))return;
-    try{for(const c of COLS){for(const [id,v] of Object.entries(S.data[c])){if(v&&v.sample)await del(c,id)}}toast("Sample data removed. Add your first dress.")}catch(x){}
+    if(!isOwner()){toast("Only the owner can remove the sample data.","bad");return}
+    const todo=[];for(const c of COLS)for(const [id,v] of Object.entries(S.data[c]||{}))if(v&&v.sample)todo.push([c,id]);
+    if(!todo.length){toast("No sample data left.");return}
+    if(!await askConfirm("All sample data ("+todo.length+" records) will be removed. Data you added yourself stays.","Yes, delete",true))return;
+    if(!await pinOK("Removing the sample data needs the 4-digit PIN."))return;
+    PIN_PASS=Date.now()+5*60e3;toast("Removing sample data…");let bad=0;
+    try{for(let i=0;i<todo.length;i+=8){await Promise.all(todo.slice(i,i+8).map(([c,id])=>del(c,id).catch(()=>{bad++})))}}finally{PIN_PASS=0}
+    toast(bad?"Most sample data removed. Tap Remove sample data again for the rest.":"Sample data removed. Add your first dress.",bad?"bad":undefined);
     return;
   }
 });
