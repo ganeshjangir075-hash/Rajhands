@@ -947,6 +947,40 @@ td .pill{background:none!important;border:0!important;box-shadow:none!important;
 .nav-gh{position:relative}
 .nav-gh::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
 .nav-g.closed .nav-gh::after{transform:translateY(-50%) rotate(-45deg)}
+
+/* counts inside tabs: clear and bold, not grey */
+.seg button .muted{color:var(--accent);font-weight:800;opacity:1}
+.seg button.on .muted{color:var(--accent-ink);opacity:1}
+
+.rf-n{background:none!important;color:var(--accent)!important;font-weight:800;font-size:12.5px;min-width:0;padding:0 0 0 2px}
+.chip.on .rf-n{color:#fff!important}
+
+.photo-pick .pv-pick{position:relative;width:112px;height:112px;border-radius:6px!important;cursor:pointer;display:block;padding:0;overflow:hidden;background:#E9E8EE;border:0!important}
+.photo-pick .pv-in{position:absolute;inset:0;display:grid;place-items:center;color:#B9B8C3}
+.photo-pick .pv-in svg{width:34px;height:34px}
+.photo-pick .pv-in img{width:100%;height:100%;object-fit:cover}
+.pv-btn{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,14,6,.55);color:#fff;opacity:0;transition:opacity .15s}
+.pv-btn svg{width:28px;height:28px}
+.pv-pick:hover .pv-btn,.pv-pick:focus-within .pv-btn{opacity:1}
+.pv-pick:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.clr-wrap .clr-dot{width:20px!important;height:20px!important;min-width:0!important;margin:0!important;top:50%!important;transform:translateY(-50%)!important;display:block!important;padding:0!important;border:0!important;flex:none}
+
+.part-row{align-items:center}
+.part-code{height:38px;min-width:76px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;border-radius:4px;box-sizing:border-box;border:1px solid transparent}
+@media (max-width:820px){.part-code{height:34px;min-width:64px}.part-ph{width:34px;height:34px}}
+
+.qa-all{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.qa-all-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.qa-all .qa-bk{width:100%}
+
+.nr-panel{border-left:3px solid var(--accent);margin-bottom:16px}
+.nr-g{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 0 6px}
+.nr-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.nr-g+.nr-row{border-top:0}
+.nr-t{min-width:0}
+
+.qd.nofn{background:repeating-linear-gradient(135deg,#F6F1E6 0 4px,#EDE5D3 4px 8px);color:#9A8A6C;box-shadow:none}
+.qa-leg i.nofn{background:repeating-linear-gradient(135deg,#F6F1E6 0 3px,#E3D7BD 3px 6px)}
 </style>
 </head>
 <body>
@@ -997,6 +1031,7 @@ const clone=o=>JSON.parse(JSON.stringify(o||{}));
 const rel=s=>{const n=diff(today(),s);if(n===0)return "Today";if(n===1)return "Tomorrow";if(n===-1)return "Yesterday";if(n<0)return Math.abs(n)+" days ago";return "In "+n+" days"};
 
 const IC={
+ image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
  waph:'<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9.6 7.6c.3-.3.7-.3.9 0l.6 1c.2.3.1.6-.1.8l-.4.4c.4.8 1 1.4 1.8 1.8l.4-.4c.2-.2.5-.3.8-.1l1 .6c.3.2.3.6 0 .9-.5.5-1.3.7-2 .4a6 6 0 0 1-3.4-3.4c-.3-.7-.1-1.5.4-2z" fill="currentColor" stroke="none"/>',
  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
  eyeoff:'<path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
@@ -1047,7 +1082,7 @@ const SAAVE_DEF=["2026-11-21","2026-11-24","2026-11-25","2026-11-26","2026-12-02
 const SVSUG=["Vivah muhurat","Sagai muhurat","Dev Uthani Ekadashi","Akshaya Tritiya (Aakha Teej)","Basant Panchami","Phulera Dooj","Gangaur","Teej","Karwa Chauth","Navratri","Diwali","Lagan / Haldi"];
 function saaveNote(d){const m=(S.data.settings.main||{}).saaveNote||{};return m[d]||"Vivah muhurat"}
 function saave(){const v=(S.data.settings.main||{}).saave;return Array.isArray(v)?v.slice().sort():SAAVE_DEF}
-const DEF={printSize:"10x15",shop:"Surangi Fashion",city:"Sardarshahar",clean:250,repair:50,pack:20,lateFee:200,prepDays:2,pickFrom:"17:00",pickTo:"20:00",fitHours:2,inShop:true,pickBefore:1,retAfter:1,prepBefore:1,buffer:1,fixedMonthly:21000,phone:"",slipWidth:58,guard:true,waLang:"both",noShowDays:2,
+const DEF={retBy:"12:00",shopOpen:"09:00",printSize:"10x15",shop:"Surangi Fashion",city:"Sardarshahar",clean:250,repair:50,pack:20,lateFee:200,prepDays:2,pickFrom:"17:00",pickTo:"20:00",fitHours:2,inShop:true,pickBefore:1,retAfter:1,prepBefore:1,buffer:1,fixedMonthly:21000,phone:"",slipWidth:58,guard:true,waLang:"both",noShowDays:2,
   terms:"Advance is not refundable if the booking is cancelled or the dress is not collected.\nA late fee of {late} per day applies after the return date.\nStains, tears or lost tassels/dupatta will be charged separately at repair or replacement cost.\nDo not wash the dress yourself; the shop handles dry-cleaning."};
 const BST={draft:["Draft","p-mute"],booked:["Booked","p-info"],ready:["Ready","p-warn"],delivered:["Rented","p-acc"],returned:["Returned · payment due","p-gold"],closed:["Closed","p-ok"],cancelled:["Cancelled","p-mute"]};
 const DST={available:["Available","p-ok"],booked:["Booked","p-info"],out:["Rented","p-acc"],cleaning:["Dry-cleaning","p-warn"],repair:["In repair","p-bad"],sold:["Sold","p-mute"],retired:["Retired","p-mute"]};
@@ -1247,6 +1282,8 @@ async function del(col,id){
   else{delete S.data[col][id];saveLocal();rerender()}
 }
 const ST=()=>{const o=Object.assign({},DEF,S.data.settings.main||{});
+  /* 4-day rule: ready (fitting + dry-clean) 2 days before, pick-up 1 day before (any time), return the day after by noon; no extra cleaning days */
+  if(!o.rule4){o.prepBefore=1;o.pickBefore=1;o.retAfter=1;o.buffer=0;o.pickFrom="";o.pickTo=""}
   o.shop=String(o.shop||"").replace(/(surangi\s+)(collection)/i,(m,a,b)=>a+(b===b.toUpperCase()?"FASHION":b[0]==="C"?"Fashion":"fashion"));
   if(/deposit/i.test(o.terms||""))o.terms=String(o.terms).split("\n").map(l=>/deducted from the deposit|deposit se kaata/i.test(l)?"Stains, tears or lost tassels/dupatta will be charged separately at repair or replacement cost.":l).join("\n");
   if(/copy of aadhaar|aadhaar.{0,10}copy|aadhaar \/ id ki copy/i.test(o.terms||""))o.terms=String(o.terms).split("\n").filter(l=>!/copy of aadhaar|aadhaar.{0,10}copy|aadhaar \/ id ki copy/i.test(l)).join("\n");
@@ -1326,7 +1363,8 @@ const bActive=b=>["booked","ready","delivered"].includes(b.status)||(b.status===
 function clashes(dressId,from,to,exceptId,after){
   if(!dressId||!from||!to)return [];
   const na=after!=null?after:dSet("buffer",1);
-  return list(B()).filter(b=>b.id!==exceptId&&bActive(b)&&(b.items||[]).some(i=>i.dressId===dressId)&&from<=addDays(bRetEff(b),bAfter(b))&&b.deliveryDate<=addDays(to,na));
+  const np=dSet("prepBefore",1); /* the ready day (fitting + dry-clean) is locked too */
+  return list(B()).filter(b=>b.id!==exceptId&&bActive(b)&&(b.items||[]).some(i=>i.dressId===dressId)&&addDays(from,-np)<=addDays(bRetEff(b),bAfter(b))&&addDays(b.deliveryDate,-bPrep(b))<=addDays(to,na));
 }
 function monthStats(ym){
   const bs=list(B()).filter(b=>counts(b)&&(b.deliveryDate||"").slice(0,7)===ym);
@@ -1534,6 +1572,18 @@ function remRow(x){
   const wa=waBtn(C()[b.customerId]||{},waRemind(b,x.type),true,ws?"Sent · Resend":"WhatsApp",wk?b.id+"|"+wk:"",!!ws);
   return '<div class="rem-wrap"><button type="button" class="rem" data-open-b="'+b.id+'"><span class="rem-ic '+t[1]+'">'+ic(t[2])+'</span><span class="rem-main"><b>'+t[0]+'</b> · '+esc(custName(b.customerId))+' <span class="mono muted">'+esc(BN(b.no))+'</span><div class="l2">'+l2+'</div></span><span class="rem-when">'+when+'<div>'+fd(x.date)+'</div></span></button>'+(wa||x.type==="thanks"?'<div class="rem-wa">'+wa+(x.type==="thanks"?'<button type="button" class="btn sm ghost" data-thx-skip="'+b.id+'" title="Don\'t send a thank-you for this booking">Skip</button>':"")+'</div>':"")+'</div>';
 }
+/* reminders that are due right now: pick-up day after the shop opens, return day after the return time */
+setInterval(()=>{try{if(V.view==="dash"&&!stack.length&&loaded()&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))rerender()}catch(e){}},5*60e3);
+function nowRemHtml(){
+  const st=ST(),t=today(),n=new Date(),hm=pad(n.getHours())+":"+pad(n.getMinutes());
+  const sent=(b,k)=>{const w=(b.wa||{})[k];return !!(w&&ymd(new Date(w.at))===t)};
+  const pk=hm>=(st.shopOpen||"09:00")?list(B()).filter(b=>(b.status==="ready"||b.status==="booked")&&b.deliveryDate===t&&!sent(b,"pickup")):[];
+  const rt=hm>=(st.retBy||"12:00")?list(B()).filter(b=>b.status==="delivered"&&b.returnDate===t&&!sent(b,"ret")):[];
+  if(!pk.length&&!rt.length)return "";
+  const row=(b,k,lab)=>{const c=C()[b.customerId]||{};return '<div class="nr-row"><span class="nr-t"><b>'+esc(c.name||"Customer")+'</b> <span class="mono muted">'+esc(BN(b.no))+'</span><span class="small muted" style="display:block">'+esc(bookingDresses(b))+' · '+lab+'</span></span>'+waBtn(c,waMsg(b,k),true,"Send reminder",b.id+"|"+k,false)+'</div>'};
+  return '<div class="panel nr-panel"><div class="panel-h"><h3>'+ic("clock",16)+' Reminders to send now</h3><span class="small muted">'+(pk.length+rt.length)+'</span></div><div class="panel-b">'+
+    (pk.length?'<div class="nr-g">Pick-up today · any time while the shop is open</div>'+pk.map(b=>row(b,"pickup","dress is ready, collect today")).join(""):"")+
+    (rt.length?'<div class="nr-g">Not returned by '+esc(retByTxt())+' today</div>'+rt.map(b=>row(b,"ret","was due back by "+retByTxt())).join(""):"")+'</div></div>'}
 function viewDash(){
   const t=today(), st=ST();
   const tom=addDays(t,1), wk=addDays(t,7);
@@ -1563,7 +1613,7 @@ function viewDash(){
   const cleanList=ds.filter(d=>["cleaning","repair"].includes(dressState(d.id)));
   const upSaave=saave().filter(s=>s>=t).slice(0,12);
   const hello=new Date().getHours()<12?"Good morning":new Date().getHours()<17?"Good afternoon":"Good evening";
-  return top(hello,fdw(t)+" "+new Date().getFullYear()+" · today's work and accounts",'<button type="button" class="btn" data-go="calendar">'+ic("cal")+'Calendar</button>')+riskHtml()+draftHtml()+rushHtml()+collectHtml()+
+  return top(hello,fdw(t)+" "+new Date().getFullYear()+" · today's work and accounts",'<button type="button" class="btn" data-go="calendar">'+ic("cal")+'Calendar</button>')+riskHtml()+nowRemHtml()+draftHtml()+rushHtml()+collectHtml()+
   '<div class="kpis">'+
    kpi("Handovers today",dels,"to hand over","click","bookings:hand")+
    kpi("Returns today",rets,"expected","","bookings:out")+
@@ -1587,7 +1637,7 @@ function kpi(h,v,s,cls,goto){return '<div class="kpi '+(cls||"")+'"'+(goto?' dat
 function qaPanel(){
   const q=V.qa||(V.qa={dress:"",from:today(),to:addDays(today(),2)});
   return '<div class="panel" id="qa_panel"><div class="panel-h"><h3>Quick availability check</h3><span class="muted small">is the dress free?</span></div><div class="panel-b" style="display:flex;flex-direction:column;gap:10px">'+
-   '<div class="f picker" id="qa_pick"><label for="qa_dress">Dress code or name</label><div class="picker-box">'+ic("search")+'<input id="qa_dress" type="search" autocomplete="off" placeholder="e.g. D-001 or maroon (leave empty for all)" value="'+esc(q.dress)+'"><button type="button" class="pclear" data-qaclear aria-label="Clear dress"'+(q.dress?"":" hidden")+'>'+ic("x")+'</button></div><div class="picker-list" id="qa_list" role="listbox" hidden style="top:100%;margin-top:4px"></div></div>'+
+   '<div class="f picker" id="qa_pick"><label for="qa_dress">Dress code or name</label><div class="picker-box">'+ic("search")+'<input id="qa_dress" type="search" autocomplete="off" placeholder="Scan the dress tag, or type code / name (empty = all)" value="'+esc(q.dress)+'"><button type="button" class="pclear" data-qaclear aria-label="Clear dress"'+(q.dress?"":" hidden")+'>'+ic("x")+'</button></div><div class="picker-list" id="qa_list" role="listbox" hidden style="top:100%;margin-top:4px"></div></div>'+
    '<div class="fgrid c3" style="gap:10px"><div class="f"><label for="qa_fn">Function date</label><input id="qa_fn" type="date" value="'+esc(q.fn||"")+'"></div><div class="f"><label for="qa_from">Pick-up</label><input id="qa_from" type="date" value="'+esc(q.from)+'"></div><div class="f"><label for="qa_to">Return</label><input id="qa_to" type="date" value="'+esc(q.to)+'"></div></div>'+
    '<div id="qa_res">'+qaResult()+'</div></div></div>';
 }
@@ -1603,7 +1653,7 @@ function qaDay(d,day){
 }
 function qaCal(d){
   const t=today(),last=addDays(t,61),q=V.qa||{};
-  let html='<div class="qa-cal"><div class="qa-cal-h"><b>Next 2 months</b><span class="qa-leg"><i class="free"></i>Free<i class="prep"></i>Prep<i class="busy"></i>With customer<i class="cln"></i>Cleaning</span></div><div class="qa-months">';
+  let html='<div class="qa-cal"><div class="qa-cal-h"><b>Next 2 months</b><span class="qa-leg"><i class="free"></i>Function possible<i class="nofn"></i>Function not possible<i class="prep"></i>Ready day<i class="busy"></i>With customer</span></div><div class="qa-months">';
   let freeN=0;
   const first=parseD(t);
   for(let m=0;m<3;m++){
@@ -1613,15 +1663,17 @@ function qaCal(d){
     let cells="";for(let i=0;i<m1.getDay();i++)cells+='<span class="qd pad"></span>';
     for(let dd=1;dd<=days;dd++){const day=ymd(new Date(y,mo,dd));
       if(day<t||day>last){cells+='<span class="qd off">'+dd+'</span>';continue}
-      const r=qaDay(d,day);if(r.k==="free")freeN++;
+      const r=qaDay(d,day);
+      /* a free day can still be a bad function date: the ready day and pick-up day before it must be free too */
+      const fnOK=r.k==="free"&&dressState(d.id)!=="repair"&&!clashes(d.id,addDays(day,-dSet("pickBefore",1)),addDays(day,dSet("retAfter",1))).length;if(fnOK)freeN++;
       const sel=q.fn===day||(q.from&&q.to&&q.from<=day&&day<=q.to);
-      const KL={busy:r.fn?"function day":"with customer",cln:"cleaning",prep:"prep"};const tip=r.k==="free"?fdw(day)+" · free":r.b?fdw(day)+" · "+custName(r.b.customerId)+" "+BN(r.b.no)+" ("+KL[r.k]+")":"";
-      cells+=r.k==="free"?'<button type="button" class="qd free'+(sel?" sel":"")+(day===t?" today":"")+'" data-qa-day="'+day+'" data-qa-dress="'+d.id+'" title="'+esc(tip)+'">'+dd+'</button>'
+      const KL={busy:r.fn?"function day":"with customer",cln:"cleaning",prep:"prep"};const tip=r.k==="free"?fdw(day)+(fnOK?" · free for a function":" · dress is free, but a function on this date is not possible (it is needed for another booking)"):r.b?fdw(day)+" · "+custName(r.b.customerId)+" "+BN(r.b.no)+" ("+KL[r.k]+")":"";
+      cells+=r.k==="free"?'<button type="button" class="qd '+(fnOK?"free":"nofn")+(sel?" sel":"")+(day===t?" today":"")+'" data-qa-day="'+day+'" data-qa-dress="'+d.id+'" title="'+esc(tip)+'">'+dd+'</button>'
         :r.b?'<button type="button" class="qd '+r.k+(r.fn?" fn":"")+(day===t?" today":"")+'" data-open-b="'+r.b.id+'" title="'+esc(tip)+'">'+dd+'</button>':'<span class="qd off">'+dd+'</span>';
     }
     html+='<div class="qa-month"><div class="qa-mn">'+m1.toLocaleDateString("en-IN",{month:"long",year:"numeric"})+'</div><div class="qa-wk"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="qa-grid">'+cells+'</div></div>';
   }
-  return html+'</div><div class="small muted" style="margin-top:6px">'+freeN+' free days in the next 2 months. Each booking keeps the dress from prep to cleaning. Tap a green date to check it as the function day; tap a coloured date to open that booking. A dot marks the function day.</div></div>';
+  return html+'</div><div class="small muted" style="margin-top:6px">'+freeN+' dates in the next 2 months can be a function day. Each booking keeps the dress from its ready day to its return. Tap a green date to check it as the function day; tap a coloured date to open that booking. A dot marks the function day.</div></div>';
 }
 function qaResult(){
   const q=V.qa||{};let from=q.from||today(),to=q.to||from;if(to<from){const x=from;from=to;to=x}
@@ -1636,7 +1688,8 @@ function qaResult(){
     const cl=clashes(d.id,from,to);
     if(cl.length){const alt=fn?altDates([d.id],from,to,fn):null;if(alt)return {k:"alt",alt,cl};return {k:"no",cl}}
     const st=dressState(d.id);
-    return {k:"ok",note:(st==="cleaning"||st==="repair")&&from<=addDays(today(),1)?"Currently "+(st==="repair"?"in repair":"at the dry-cleaner")+"; make sure it is ready":""};
+    if(st==="repair")return {k:"no",txt:"In repair",rep:1};
+    return {k:"ok",note:st==="cleaning"?"Back at the shop. Do the fitting and dry-clean on its ready day ("+fdw(addDays(from,-dSet("prepBefore",1)))+").":""};
   };
   if(!all.length)return '<div class="muted small">Add dresses first to check availability.</div>';
   if(t&&!ms.length)return '<div class="badbox">No dress matches “'+esc(q.dress)+'”.</div>';
@@ -1653,9 +1706,22 @@ function qaResult(){
     let body="";
     if(r.k==="alt")body='<div class="small">Busy on '+range+', but free if picked up <b>'+fdw(r.alt[0])+(r.alt[0]===fn?" (function day)":"")+'</b> and returned <b>'+fdw(r.alt[1])+'</b>'+(d.rent?" · rent "+inr(d.rent):"")+'</div><button type="button" class="btn sm pri" style="margin-top:8px" data-qa-book="'+d.id+'" data-qa-alt="'+r.alt[0]+'|'+r.alt[1]+'">'+ic("plus")+'Book with these dates</button>';
     else if(r.k==="ok")body='<div class="small">Free for <b>'+range+'</b>'+(d.rent?" · rent "+inr(d.rent):"")+'</div>'+(r.note?'<div class="warnbox" style="margin-top:6px">'+r.note+'</div>':"")+'<button type="button" class="btn sm pri" style="margin-top:8px" data-qa-book="'+d.id+'">'+ic("plus")+'Book for these dates</button>';
-    else if(r.cl)body=r.cl.map(b=>'<button type="button" class="qa-bk" data-open-b="'+b.id+'"><span><b>'+esc(custName(b.customerId))+'</b> <span class="mono muted">'+esc(BN(b.no))+'</span><span class="small muted" style="display:block">'+fd(b.deliveryDate)+' → '+fd(b.returnDate)+(ST().buffer?" (+"+ST().buffer+" day cleaning)":"")+(b.status==="delivered"&&b.returnDate<today()?' · <b class="neg">overdue, not returned yet</b>':"")+'</span></span><span class="pill '+BST[b.status][1]+'">'+BST[b.status][0]+'</span></button>').join("")+(()=>{if(r.cl.some(b=>b.status==="delivered"&&b.returnDate<today()))return '<div class="small" style="margin-top:6px">Free again once it is returned and cleaned.</div>';const nx=qaNextFree(d,from,to);return nx?'<div class="small" style="margin-top:6px">Next free from <b>'+fdw(nx)+'</b></div>':""})();
-    return '<div class="qa-card '+(r.k==="ok"?"ok":r.k==="alt"?"alt":"no")+'">'+head+body+(ms.length===1?qaCal(d):"")+'</div>'}).join("")+(ms.length>6?'<div class="small muted">'+(ms.length-6)+' more matches; type the exact code.</div>':"");
+    else if(r.rep)body='<div class="small">This dress is <b>in repair</b>. It shows as free again once it is back at the shop and marked ready.</div>';
+    else if(r.cl)body=r.cl.map(b=>'<button type="button" class="qa-bk" data-open-b="'+b.id+'"><span><b>'+esc(custName(b.customerId))+'</b> <span class="mono muted">'+esc(BN(b.no))+'</span><span class="small muted" style="display:block">'+fd(b.deliveryDate)+' → '+fd(b.returnDate)+" · ready "+fd(addDays(b.deliveryDate,-bPrep(b)))+(bAfter(b)?" (+"+bAfter(b)+" day cleaning)":"")+(b.status==="delivered"&&b.returnDate<today()?' · <b class="neg">overdue, not returned yet</b>':"")+'</span></span><span class="pill '+BST[b.status][1]+'">'+BST[b.status][0]+'</span></button>').join("")+(()=>{if(r.cl.some(b=>b.status==="delivered"&&b.returnDate<today()))return '<div class="small" style="margin-top:6px">Free again once it is returned and cleaned.</div>';const nx=qaNextFree(d,from,to);return nx?'<div class="small" style="margin-top:6px">Next free: function on <b>'+fdw(addDays(nx,dSet("pickBefore",1)))+'</b> (ready '+fd(addDays(nx,-dSet("prepBefore",1)))+', pick-up '+fd(nx)+')</div>':""})();
+    return '<div class="qa-card '+(r.k==="ok"?"ok":r.k==="alt"?"alt":"no")+'">'+head+body+(ms.length===1?qaCal(d)+qaAllB(d):"")+'</div>'}).join("")+(ms.length>6?'<div class="small muted">'+(ms.length-6)+' more matches; type the exact code.</div>':"");
 }
+/* every booking of one dress: when it is busy (pick-up to return, plus the cleaning day after) */
+function qaAllB(d){
+  const t=today(),bs=list(B()).filter(b=>(b.items||[]).some(i=>i.dressId===d.id)&&b.status!=="cancelled"&&(b.status!=="draft"||holdOn(b)||N(b.paid)>0));
+  const isPast=b=>(b.status==="closed"||b.status==="returned")&&b.returnDate<t;
+  const up=bs.filter(b=>!isPast(b)).sort((a,b)=>a.deliveryDate<b.deliveryDate?-1:1),past=bs.filter(isPast).sort((a,b)=>a.deliveryDate<b.deliveryDate?1:-1);
+  const row=b=>{const hd=b.status==="draft",lk=addDays(bRetEff(b),bAfter(b)),late=b.status==="delivered"&&b.returnDate<t;
+    return '<button type="button" class="qa-bk" data-open-b="'+b.id+'"><span><b>'+esc(custName(b.customerId))+'</b> <span class="mono muted">'+esc(BN(b.no))+'</span>'+
+      '<span class="small muted" style="display:block">Pick-up <b>'+fdw(b.deliveryDate)+'</b> → return <b>'+fdw(b.returnDate)+'</b> · dress busy '+fd(addDays(b.deliveryDate,-bPrep(b)))+' – '+fd(lk)+' (ready day '+fd(addDays(b.deliveryDate,-bPrep(b)))+(bAfter(b)?', '+bAfter(b)+' cleaning day'+(bAfter(b)>1?"s":""):"")+')'+(late?' · <b class="neg">not returned yet</b>':"")+'</span></span>'+
+      '<span class="pill '+(hd?"p-warn":BST[b.status][1])+'">'+(hd?(holdOn(b)?"On hold":"Advance paid"):BST[b.status][0])+'</span></button>'};
+  return '<div class="qa-all"><div class="qa-all-h"><b>All bookings of '+esc(d.code)+'</b><span class="small muted">'+up.length+' coming / now · '+past.length+' done</span></div>'+
+    (up.length?up.map(row).join(""):'<div class="small muted">No booking coming up. The dress is free.</div>')+
+    (past.length?'<details class="qa-busy"><summary class="small muted">Earlier bookings ('+past.length+')</summary>'+past.map(row).join("")+'</details>':"")+'</div>'}
 function qaNextFree(d,from,to){const len=Math.max(0,diff(from,to));let s=from;for(let i=0;i<60;i++){s=addDays(s,1);if(!clashes(d.id,s,addDays(s,len)).length)return s}return ""}
 function qaListShow(){
   const inp=document.getElementById("qa_dress"),lst=document.getElementById("qa_list");if(!inp||!lst)return;
@@ -1829,6 +1895,7 @@ function fitFor(i){const b=B()[i.fitFor||i.bookingId];return b?'For '+esc(BN(b.n
 const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
 /* pick-up time: the booking's own time, else the shop's pick-up window */
 const pkFrom=()=>ST().pickFrom||"17:00",pkTo=()=>ST().pickTo||"";
+function retByTxt(){const v=String(ST().retBy||"12:00");return t12(v)}
 function pickTimeTxt(b){if(b&&b.pickTime)return t12(b.pickTime);const a=pkFrom(),z=pkTo();return a?t12(a)+(z&&z>a?" to "+t12(z):""):""}
 function pickWhen(b){const t=pickTimeTxt(b);return fdw(b.deliveryDate)+(t?", "+t:"")}
 function fitBy(b){const hrs=Math.max(0,N(ST().fitHours==null?2:ST().fitHours)),base=(b&&b.pickTime)||pkFrom()||"17:00";const [h,m]=base.split(":").map(Number);let mins=h*60+(m||0)-hrs*60,day=b.deliveryDate;if(mins<9*60){day=addDays(day,-1);mins=18*60}const tt=String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0");return {day:day<today()?today():day,time:tt}}
@@ -2997,7 +3064,7 @@ function viewSettings(){
   '</div></div></div>'+
   '<div class="panel"><div class="panel-h"><h3>Per dress, per booking</h3></div><div class="panel-b"><div class="fgrid">'+
    f("clean","Dry-clean (₹ per dress)",s.clean)+f("repair","Minor repair (₹ per dress)",s.repair)+f("pack","Packing cover (₹)",s.pack)+f("lateFee","Late fee (₹ per day)",s.lateFee)+
-   f("reviewLink","Google review link",s.reviewLink||"","Paste your Google Business review link. It goes into the thank-you message after the return.","url")+f("peakPct","Peak-date rent increase (%)",s.peakPct==null?0:s.peakPct,"On Vivah muhurat dates, new bookings suggest this much extra rent. 0 = off")+'<div class="f"><button type="button" class="btn sm" data-act="saave-edit" style="align-self:flex-start">'+ic("edit")+'Edit wedding (Vivah muhurat) dates</button><span class="hint">Used for the peak-date rent. Not shown on the dashboard.</span></div>'+f("pickFrom","Pick-up time: from",s.pickFrom||"17:00","Customers usually collect dresses in this time window. Shown in the ready message and on slips","time")+f("pickTo","Pick-up time: until",s.pickTo==null?"20:00":s.pickTo,"Leave blank for a single time","time")+f("fitHours","Fitting done how many hours before pick-up",s.fitHours==null?2:s.fitHours,"2 = pick-up 5 pm → fitting must be done before 3 pm. Printed on the fitting slip")+f("pickBefore","Pick-up: days before the function",s.pickBefore==null?1:s.pickBefore,"New bookings fill the pick-up date this many days before the function date. 1 = function 20 → pick-up 19")+f("retAfter","Return: days after the function",s.retAfter==null?1:s.retAfter,"1 = function 20 → return 21 (before noon)")+f("prepBefore","Prep days before pick-up",s.prepBefore==null?1:s.prepBefore,"Repair, dry-clean and fitting are done in these days. 1 = function 20 → prep on 18")+f("noShowDays","Auto-cancel if not picked up (days)",s.noShowDays,"Days after the pick-up date. The booking is cancelled and the advance is kept as cancellation charge. 0 = never")+f("buffer","Cleaning days after return",s.buffer,"Dry-clean (and fitting) after the dress comes back. 1 = function 20 → return 21 → cleaning 22 → free for the next pick-up from 23")+
+   f("reviewLink","Google review link",s.reviewLink||"","Paste your Google Business review link. It goes into the thank-you message after the return.","url")+f("peakPct","Peak-date rent increase (%)",s.peakPct==null?0:s.peakPct,"On Vivah muhurat dates, new bookings suggest this much extra rent. 0 = off")+'<div class="f"><button type="button" class="btn sm" data-act="saave-edit" style="align-self:flex-start">'+ic("edit")+'Edit wedding (Vivah muhurat) dates</button><span class="hint">Used for the peak-date rent. Not shown on the dashboard.</span></div>'+f("shopOpen","Shop opens at",s.shopOpen||"09:00","Pick-up reminders show on the dashboard from this time","time")+f("retBy","Return by (time on the return day)",s.retBy||"12:00","Customers must return the dress by this time. After it, a return reminder shows on the dashboard. Printed on slips and messages","time")+f("pickFrom","Pick-up time: from",s.pickFrom||"","Leave blank = any time while the shop is open. Shown in the ready message and on slips","time")+f("pickTo","Pick-up time: until",s.pickTo==null?"20:00":s.pickTo,"Leave blank for a single time","time")+f("fitHours","Fitting done how many hours before pick-up",s.fitHours==null?2:s.fitHours,"2 = pick-up 5 pm → fitting must be done before 3 pm. Printed on the fitting slip")+f("pickBefore","Pick-up: days before the function",s.pickBefore==null?1:s.pickBefore,"New bookings fill the pick-up date this many days before the function date. 1 = function 20 → pick-up 19")+f("retAfter","Return: days after the function",s.retAfter==null?1:s.retAfter,"1 = function 20 → return 21 (by the return time)")+f("prepBefore","Prep days before pick-up",s.prepBefore==null?1:s.prepBefore,"Fitting and dry-clean are done on this day; it is locked. 1 = function 20 → ready on 18, pick-up 19")+f("noShowDays","Auto-cancel if not picked up (days)",s.noShowDays,"Days after the pick-up date. The booking is cancelled and the advance is kept as cancellation charge. 0 = never")+f("buffer","Cleaning days after return",s.buffer,"Extra locked days after the return. 0 = dry-clean is done on the next booking's ready day (function 20 → return 21 → next function from 24)")+
   '</div></div></div></div>'+
   '<div class="panel" style="margin-top:16px"><div class="panel-h"><h3>App PIN</h3></div><div class="panel-b"><p class="small muted" style="margin:0 0 10px">The 4-digit PIN is asked every time the app opens, and before anyone edits a booking that is already confirmed.</p>'+
    (s.editPin?'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="pill p-ok">PIN is on</span><button type="button" class="btn sm" data-act="pin-change">Change PIN</button><button type="button" class="btn sm ghost" data-act="pin-off">Turn off</button></div>':'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="pill p-mute">No PIN yet</span><button type="button" class="btn sm pri" data-act="pin-set">Set PIN</button></div>')+'</div></div>'+
@@ -3875,7 +3942,7 @@ function dressForm(id,pre){
   const d=id?clone(D()[id]):Object.assign({code:nextCode(),category:"Party Lehenga",life:10,status:"available",cost:"",extra:300,resale:"",rent:"",deposit:0},pre||{});
   let photo=d.photo||"";
   const el=modal({title:id?"Edit dress":"New dress",wide:true,body:
-   '<div class="photo-pick"><div class="prev" id="pv">'+(photo?'<img src="'+esc(photo)+'" alt="">':ic("dress",30))+'</div><div class="f"><label for="f_photo">Photo</label><input id="f_photo" type="file" accept="image/*"><span class="hint">Take a photo with your phone; it is resized automatically</span></div></div>'+
+   '<div class="photo-pick"><label class="prev pv-pick" title="Add or change the main photo"><span class="pv-in" id="pv">'+(photo?'<img src="'+esc(photo)+'" alt="">':ic("image",30))+'</span><span class="pv-btn" id="pvb">'+ic("camera",26)+'<span hidden>'+(photo?"Change":"Add")+'</span></span><input id="f_photo" type="file" accept="image/*" hidden></label><div class="f"><label>Main photo</label><span class="hint">Tap the photo to add or change it. A full photo of the dress on the model works best; it is resized automatically.</span></div></div>'+
    '<div class="fgrid c3"><div class="f"><label for="f_code">Code</label><input id="f_code" value="'+esc(d.code)+'"></div>'+
    '<div class="f" style="grid-column:span 2"><label for="f_name">Name / description</label><input id="f_name" value="'+esc(d.name||"")+'" placeholder="e.g. Maroon velvet lehenga"></div>'+
    '<div class="f"><label for="f_cat">Category</label><select id="f_cat">'+CATS.map(c=>'<option'+(d.category===c?" selected":"")+'>'+c+'</option>').join("")+'</select></div>'+
@@ -3926,7 +3993,7 @@ function dressForm(id,pre){
   el.querySelector("#f_clrs").addEventListener("mouseleave",paintClr);
   el.querySelector("#f_clrs").addEventListener("click",e=>{const b=e.target.closest("[data-clr]");if(!b)return;clrIn.value=b.dataset.clr;autoClr="";clrIn.dispatchEvent(new Event("input",{bubbles:true}));el.querySelector("#f_clrhint").textContent="Colour: "+b.dataset.clr+".";paintClr();clrW.classList.remove("open")});
   clrIn.addEventListener("input",paintClr);paintClr();
-  el.querySelector("#f_photo").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{photo=await shrink(f);el.querySelector("#pv").innerHTML='<img src="'+photo+'" alt="">';
+  el.querySelector("#f_photo").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{photo=await shrink(f);el.querySelector("#pv").innerHTML='<img src="'+photo+'" alt="">';{const pb=el.querySelector("#pvb span");if(pb)pb.textContent="Change"}
       const cur=String(clrIn.value||"").trim();if(!cur||cur===autoClr){const c=await photoColour(photo);if(c){clrIn.value=c;autoClr=c;clrIn.dispatchEvent(new Event("input",{bubbles:true}));el.querySelector("#f_clrhint").innerHTML="Colour picked from the photo: <b>"+esc(c)+"</b>. Not right? Tap the colour box to change it."}}}catch(x){toast("Could not open the photo. Try another one.","bad")}});
   let parts=partsOf(d)?partsN(d):partsDefault(d.category||CATS[0]),partsT=!!partsOf(d);
   let pSeq=Math.max(N(d.partSeq),0,...parts.map(x=>N(x.no)));const numP=()=>parts.forEach(x=>{if(!N(x.no))x.no=++pSeq});
@@ -3997,6 +4064,7 @@ let ACX=null;
 function beep(ok){try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const o=ACX.createOscillator(),g=ACX.createGain();o.type=ok?"sine":"square";o.frequency.value=ok?1300:220;g.gain.value=.07;o.connect(g);g.connect(ACX.destination);o.start();o.stop(ACX.currentTime+(ok?.08:.28))}catch(e){}}
 function scanGot(code){
   const r=scanFind(code),tp=stack[stack.length-1];
+  {const qi=SCN.el;if(!stack.length&&qi&&qi.id==="qa_dress"&&document.getElementById("qa_dress")===qi){if(r&&r.d){V.qa=V.qa||{};V.qa.dress=r.d.code;qi.value=r.d.code;const c=document.querySelector("[data-qaclear]");if(c)c.hidden=false;qaRefresh();beep(1);qi.blur();setTimeout(()=>{const l=document.getElementById("qa_list");if(l)l.hidden=true},80)}else{beep(0);toast(r&&r.code?"No dress has the code "+r.code:"Not a dress tag","bad")}return}}
   if(tp&&tp.el._onScan){tp.el._onScan(r);return}
   if(tp&&tp.el._scanHub){tp.el._scanHub(r);return}
   if(stack.some(x=>x.dirty)){beep(0);toast("Scanned "+normCode(code)+". Save or close the open form first.","bad");return}
@@ -4025,6 +4093,7 @@ function scanHubBody(r){
     '<div><span class="pill '+(DST[st]||DST.available)[1]+'">'+(DST[st]||DST.available)[0]+'</span></div></div></div>';
   if(ps.length)h+='<div class="pc-grid">'+ps.map(x=>'<div class="pc-i'+(r.part&&r.part.no===x.no?" hit":"")+'">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="">':'<span class="pc-ph">'+ic("dress",16)+'</span>')+'<span><b class="mono">'+esc(pCode(d,x))+'</b><span>'+esc(partTxt(x))+'</span></span></div>').join("")+'</div>';
   h+='<div class="fsec">Booking</div>'+(bk?scanBkBox(bk):'<div class="small muted">No booking for this dress right now.</div><div class="scan-acts">'+(st==="cleaning"||st==="repair"?'<button type="button" class="btn" data-ready-dress="'+d.id+'">'+ic("check")+'Mark ready (back on the shelf)</button>':"")+(st!=="sold"&&st!=="retired"?'<button type="button" class="btn pri" data-new-b-dress="'+d.id+'">'+ic("plus")+'New booking with this dress</button>':"")+'</div>');
+  h+=qaAllB(d);
   return h}
 function scanHub(r){
   let cur=r;
@@ -4750,8 +4819,8 @@ function waMsg(b,k){
       "Namaste "+nm+",\nAapki booking "+bo(BN(b.no))+" ("+bo(dn)+"), pick-up "+bo(fdw(b.deliveryDate))+", "+bo("cancel")+" kar di gayi hai"+(b.noShow?" kyunki dress lene koi nahi aaya.":".")+
         (kept>0?"\nBooking ki sharton ke anusaar "+bo(R_(kept))+" advance wapas nahi hoga.":"")+(mv>0?"\n"+bo(R_(mv))+" aapke khaate me agli booking ke liye jama hai.":"")+(rf>0?"\n"+bo(R_(rf))+" aapko wapas kar diye gaye hain.":""))}
   if(k==="confirm"){const c=C()[b.customerId]||{},st=ST(),f=fin(b),dn=dressNames(b),nm=c.name||"",bal=Math.round(f.gross-N(b.paid)),bs=bal.toLocaleString("en-IN");
-    return waL("Hello "+nm+",\nYour booking "+bo(BN(b.no))+" with "+st.shop+" is confirmed.\nDress: "+bo(dn)+"\nFunction: "+(b.func||"")+" ("+bo(fdw(b.eventDate))+")\nPick-up: "+bo(fdw(b.deliveryDate))+"\nReturn: "+bo(fdw(b.returnDate))+(bal>0?"\nBalance to pay before pick-up: "+bo("₹"+bs):"\nPayment: received in full")+"\n"+bo("Please bring your booking slip when you come to collect the dress."),
-      "Namaste "+nm+",\nAapki booking "+bo(BN(b.no))+" "+st.shop+" par confirm ho gayi hai.\nDress: "+bo(dn)+"\nFunction: "+(b.func||"")+" ("+bo(fdw(b.eventDate))+")\nDress lene ki date: "+bo(fdw(b.deliveryDate))+"\nWapas karne ki date: "+bo(fdw(b.returnDate))+(bal>0?"\nDress lene se pehle baaki payment: "+bo("₹"+bs):"\nPayment: poora mil gaya hai")+"\n"+bo("Dress lene aate samay apni booking slip saath laayein."))}
+    return waL("Hello "+nm+",\nYour booking "+bo(BN(b.no))+" with "+st.shop+" is confirmed.\nDress: "+bo(dn)+"\nFunction: "+(b.func||"")+" ("+bo(fdw(b.eventDate))+")\nPick-up: "+bo(fdw(b.deliveryDate))+"\nReturn: "+bo(fdw(b.returnDate)+" by "+retByTxt())+(bal>0?"\nBalance to pay before pick-up: "+bo("₹"+bs):"\nPayment: received in full")+"\n"+bo("Please bring your booking slip when you come to collect the dress."),
+      "Namaste "+nm+",\nAapki booking "+bo(BN(b.no))+" "+st.shop+" par confirm ho gayi hai.\nDress: "+bo(dn)+"\nFunction: "+(b.func||"")+" ("+bo(fdw(b.eventDate))+")\nDress lene ki date: "+bo(fdw(b.deliveryDate))+"\nWapas karne ki date: "+bo(fdw(b.returnDate)+", "+retByTxt()+" tak")+(bal>0?"\nDress lene se pehle baaki payment: "+bo("₹"+bs):"\nPayment: poora mil gaya hai")+"\n"+bo("Dress lene aate samay apni booking slip saath laayein."))}
   if(k==="pickup")return waRemind(b,b.deliveryDate<today()&&(b.status==="ready"||b.status==="booked")?"late-del":"del");
   if(k==="ret")return waRemind(b,"ret");
   if(k==="late")return waRemind(b,"late");
@@ -4787,12 +4856,12 @@ function fmtId(t,n){const d=String(n||"").replace(/\s/g,"");if((t||"Aadhaar")===
 function waRemind(b,type){
   const c=C()[b.customerId]||{},st=ST(),f=fin(b),dn=dressNames(b),nm=c.name||"",H="Hello "+nm+",\n",HH="Namaste "+nm+",\n";
   const bal=Math.max(0,Math.round(f.gross-N(b.paid))),bs=bal.toLocaleString("en-IN");
-  if(type==="prep"||type==="del"){const td=b.deliveryDate===today(),pt=pickTimeTxt(b),day=td?bo("today"+(pt?", "+pt:"")):bo(fdw(b.deliveryDate))+(pt?" ("+pt+")":""),dayH=td?bo("aaj"+(pt?" "+pt:"")):bo(fdw(b.deliveryDate))+(pt?" ("+pt+")":"")+" ko";return waL(H+"Your dress ("+bo(dn)+") for booking "+bo(BN(b.no))+" is ready.\nPlease collect it "+(td?"":"on ")+day+(b.func?" for your "+b.func+" ("+bo(fdw(b.eventDate))+")":"")+".\n"+bo("Please try it on at the shop to check the size and fitting.")+" If anything small needs changing, we will do it right there.\n"+(bal>0?"Balance to pay at pick-up: "+bo("₹"+bs):"Payment: received in full")+"\n"+bo("Please bring your booking slip when you come to collect the dress."),
+  if(type==="prep"||type==="del"){const td=b.deliveryDate===today(),pt=pickTimeTxt(b),day=td?bo("today"+(pt?", "+pt:", any time while the shop is open")):bo(fdw(b.deliveryDate))+(pt?" ("+pt+")":" (any time while the shop is open)"),dayH=td?bo("aaj"+(pt?" "+pt:" din me kabhi bhi")):bo(fdw(b.deliveryDate))+(pt?" ("+pt+")":" (din me kabhi bhi)")+" ko";return waL(H+"Your dress ("+bo(dn)+") for booking "+bo(BN(b.no))+" is ready.\nPlease collect it "+(td?"":"on ")+day+(b.func?" for your "+b.func+" ("+bo(fdw(b.eventDate))+")":"")+".\n"+bo("Please try it on at the shop to check the size and fitting.")+" If anything small needs changing, we will do it right there.\n"+(bal>0?"Balance to pay at pick-up: "+bo("₹"+bs):"Payment: received in full")+"\n"+bo("Please bring your booking slip when you come to collect the dress."),
     HH+"Booking "+bo(BN(b.no))+" ki aapki dress ("+bo(dn)+") taiyar hai.\nKripya "+dayH+" le jaayein"+(b.func?", aapke "+b.func+" ("+bo(fdw(b.eventDate))+") ke liye":"")+".\n"+bo("Shop par dress pehen kar size aur fitting check kar lein.")+" Kuch chhota badlaav ho to wahin kar denge.\n"+(bal>0?"Dress lete samay baaki payment: "+bo("₹"+bs):"Payment: poora mil gaya hai")+"\n"+bo("Dress lene aate samay apni booking slip saath laayein."))}
   if(type==="late-del")return waL(H+"Your dress ("+bo(dn)+") for booking "+bo(BN(b.no))+" was ready for pick-up on "+bo(fdw(b.deliveryDate))+". Please let us know when you will collect it."+"\n"+bo("Please bring your booking slip when you come to collect the dress."),
     HH+"Booking "+bo(BN(b.no))+" ki aapki dress ("+bo(dn)+") "+bo(fdw(b.deliveryDate))+" se taiyar rakhi hai. Kripya batayein aap kab lene aayenge."+"\n"+bo("Dress lene aate samay apni booking slip saath laayein."));
-  if(type==="ret"){const td=b.returnDate===today();return waL(H+"A reminder that your dress ("+bo(dn)+") is due back "+(td?bo("today"):"on "+bo(fdw(b.returnDate)))+". A late fee of "+bo("₹"+st.lateFee+" per day")+" applies after that.",
-    HH+"Yaad dila rahe hain ki aapki dress ("+bo(dn)+") "+(td?bo("aaj"):bo(fdw(b.returnDate))+" ko")+" wapas karni hai. Uske baad "+bo("₹"+st.lateFee+" prati din")+" late fee lagegi.")}
+  if(type==="ret"){const td=b.returnDate===today();return waL(H+"A reminder that your dress ("+bo(dn)+") is due back "+(td?bo("today by "+retByTxt()):"on "+bo(fdw(b.returnDate)+" by "+retByTxt()))+". A late fee of "+bo("₹"+st.lateFee+" per day")+" applies after that.",
+    HH+"Yaad dila rahe hain ki aapki dress ("+bo(dn)+") "+(td?bo("aaj "+retByTxt()+" tak"):bo(fdw(b.returnDate))+" ko "+bo(retByTxt()+" tak"))+" wapas karni hai. Uske baad "+bo("₹"+st.lateFee+" prati din")+" late fee lagegi.")}
   if(type==="late"){const d=Math.max(1,diff(b.returnDate,today())),lf=(d*st.lateFee).toLocaleString("en-IN");return waL(H+"Your dress ("+bo(dn)+") was due back on "+bo(fdw(b.returnDate))+" ("+bo(d+" day"+(d>1?"s":"")+" late")+"). Late fee so far: "+bo("₹"+lf)+". "+bo("Please return it today."),
     HH+"Aapki dress ("+bo(dn)+") "+bo(fdw(b.returnDate))+" ko wapas aani thi ("+bo(d+" din late")+"). Ab tak ki late fee: "+bo("₹"+lf)+". "+bo("Kripya aaj hi wapas kar dein."))}
   if(type==="pay"){const due=Math.max(0,Math.round(f.due)).toLocaleString("en-IN");if(["delivered","returned","closed"].includes(b.status))return waL(H+"A balance of "+bo("₹"+due)+" is pending on booking "+bo(BN(b.no))+" ("+bo(dn)+"). Please pay at your convenience by cash or UPI.",
@@ -5217,7 +5286,7 @@ function slipRows(b,kind,pi){
   if(b.place)R.push({t:"p",x:"Venue: "+b.place});
   {const mt=measTxt(b.meas||c.meas||{});if(mt)R.push({t:"p",x:"Size: "+mt,z:"s"})}
   R.push({t:"lr",l:"Pick-up",r:pickWhen(b)});
-  R.push({t:"lr",l:"RETURN BY",r:fdw(b.returnDate),b:1,z:"l"});
+  R.push({t:"lr",l:"RETURN BY",r:fdw(b.returnDate)+", "+retByTxt(),b:1,z:"l"});
   if(done&&ri.on)R.push({t:"lr",l:"Returned on",r:fdw(ri.on)});
   R.push({t:"hr"});
   (b.items||[]).forEach(i=>{const d=D()[i.dressId];R.push({t:"lr",l:d?(d.code+" "+d.name):"Dress",r:inr(i.rent)});const pl=partsLine(d);if(pl)R.push({t:"p",x:"  Includes: "+pl,z:"s"})});
@@ -6056,7 +6125,7 @@ document.addEventListener("click",async e=>{
   if(act==="pin-off"){if(await needPin("Enter the current PIN to turn it off.")&&await askConfirm("Bookings can then be edited without a PIN.","Turn off",true,"Turn off the PIN?")){try{await savePin("");toast("PIN turned off")}catch(e){}}return}
   if(act==="money-peek"){const on=!document.body.classList.contains("peek");document.body.classList.toggle("peek",on);clearTimeout(window.__peekT);if(on)window.__peekT=setTimeout(()=>document.body.classList.remove("peek"),15000);return}
   if(act==="saave-edit"){saaveForm();return}
-  if(act==="save-settings"){const o=Object.assign({},S.data.settings.main||{});["shop","city","phone","addr","pickFrom","pickTo","reviewLink","printSize"].forEach(k=>o[k]=($("#s_"+k).value||"").trim());["expBudget","clean","repair","pack","lateFee","fitHours","peakPct","pickBefore","retAfter","prepBefore","buffer","noShowDays","openCash","openBank"].forEach(k=>o[k]=N($("#s_"+k).value));o.openDate=$("#s_openDate").value||"";o.terms=$("#s_terms").value;o.guard=$("#s_guard").checked;o.waLang=$("#s_waLang").value||"both";if(!o.shop)o.shop=DEF.shop;try{await put("settings","main",o);G.pageDirty=false;toast("Settings saved")}catch(x){}return}
+  if(act==="save-settings"){const o=Object.assign({},S.data.settings.main||{});["shop","city","phone","addr","pickFrom","pickTo","reviewLink","printSize","shopOpen","retBy"].forEach(k=>o[k]=($("#s_"+k).value||"").trim());o.rule4=true;if(!o.retBy)o.retBy="12:00";if(!o.shopOpen)o.shopOpen="09:00";["expBudget","clean","repair","pack","lateFee","fitHours","peakPct","pickBefore","retAfter","prepBefore","buffer","noShowDays","openCash","openBank"].forEach(k=>o[k]=N($("#s_"+k).value));o.openDate=$("#s_openDate").value||"";o.terms=$("#s_terms").value;o.guard=$("#s_guard").checked;o.waLang=$("#s_waLang").value||"both";if(!o.shop)o.shop=DEF.shop;try{await put("settings","main",o);G.pageDirty=false;toast("Settings saved")}catch(x){}return}
   if(act==="backup"){saveFile("dress-rental-backup-"+today()+".json",JSON.stringify(S.data,null,1));return}
   if(act==="csv"){saveFile("bookings-"+today()+".csv",csv());return}
   if(act==="cloud-check"){cloudCheck();return}
